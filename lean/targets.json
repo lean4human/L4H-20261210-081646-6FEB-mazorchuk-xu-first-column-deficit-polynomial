@@ -24,6 +24,30 @@
           "value": "固定首列未被选中的点数，可以逐条研究首列选中点数接近上界时的计数序列。猜想给出每个缺额对应的计数多项式的精确次数和最高次项。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes repeated triples, empty subsets and rows, the full first column at i = 0, the empty first column at i = n + 1, and n = 0. The strict comparison has the same endpoint as the paper’s closure rule.",
+        "correspondence": {
+          "conclusion": "For each natural i there exists one rational polynomial of exact degree 2i and leading coefficient 1/(i!) whose evaluation at every valid rank equals the exact count.",
+          "correspondence": "The integer points in the paper are nonnegative by definition, and natural subtraction is exact on the guarded domain. Rational interpolation from integer values at 2i + 1 distinct valid integer ranks justifies the coefficient field.",
+          "definitions": "Lean takes the product of two finite natural ranges, filters the triangle, and counts the subsets satisfying Star whose first-coordinate-zero part has the prescribed cardinality.",
+          "hypotheses": "All three input points belong to the subset and may repeat. The four weak comparisons are as stated in §3, and the second forced point additionally requires the strict comparison against both upper endpoints.",
+          "reviewer": "site-review-94YhtSswHLvcblkwTF_a4PerfIvwfLOHlX2HqWSf0W0",
+          "scope": "The positive proposition covers all deficits and every rank in the domain of the paper’s count. The paper supplies four specializations and the cited TrureTuring theorem supplies the general proof.",
+          "source_statement": "The conjecture in §5.7 on p. 21 concerns each fixed first-column deficit as described in the introduction on p. 3. The triangular condition and exact count are specified in §3 and §5.1."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, naturals, rationals and univariate polynomials. Its definitions state the source proposition directly. The separate Solution.lean uses the pinned TrureTuring theorem.",
+        "domains": "The rank, deficit and counted column size are natural numbers. A triangle point has both coordinates between zero and n and satisfies the triangular order. Polynomial evaluation and the count comparison take place in ℚ.",
+        "evidence": {
+          "audit_sha256": "46a5794d2d00a2e0554b49564a10dd9bf05fb34e4a81037cf9b2a661135c65c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66f51c89d4240283e21c026e2eb478b28374924a798880c673ec1331802c6e21"
+        },
+        "nonvacuity": "Every deficit has infinitely many valid ranks. In every triangle, the full top k rows give a closed subset with k first-column points for each allowed k, with the empty subset at k = 0.",
+        "preparer": "site-publication-d1da0288969246ef339003d88f31ed986c54cd1e",
+        "reviewer": "site-review-94YhtSswHLvcblkwTF_a4PerfIvwfLOHlX2HqWSf0W0",
+        "source_sha256": "0e3f612f80740f9d7a116680b1809e853a85c1bb814f92d35dcd35fde0df47fd",
+        "target_digest": "7aa4e91311c11cf7bf417912d537c4c4e352113db43011a2cfa13425c4ce4de4"
+      },
       "source": {
         "authors": [
           "Volodymyr Mazorchuk",
@@ -35,7 +59,7 @@
         "revision": "d1da0288969246ef339003d88f31ed986c54cd1e",
         "sha256": "0e3f612f80740f9d7a116680b1809e853a85c1bb814f92d35dcd35fde0df47fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7aa4e91311c11cf7bf417912d537c4c4e352113db43011a2cfa13425c4ce4de4"
     }
   }

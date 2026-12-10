@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $n$, put $T(n)=\\{(a,b)\\in\\mathbb Z^2:0\\le a\\le b\\le n\\}$.",
+      "id": "triangle",
+      "lean_fragment": "def MazorchukXuTarget.triangle (n : ℕ) : Finset (ℕ × ℕ) :=\n  ((Finset.range (n + 1)).product (Finset.range (n + 1))).filter\n    (fun p => p.1 ≤ p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $Y\\subseteq T(n)$ satisfies Condition $(\\star)$ if, whenever $(a,b),(c,d),(e,f)\\in Y$ with $a\\le c\\le b$, $a\\le e\\le b$, $b\\le d$, and $b\\le f$, it contains $(\\max(c,e),\\max(d,f))$ and, if $b<\\min(d,f)$, also contains $(b+1,\\min(d,f))$.",
+      "id": "closure",
+      "lean_fragment": "def MazorchukXuTarget.Star (Y : Finset (ℕ × ℕ)) : Prop :=\n  ∀ (a b c d e f : ℕ), (a, b) ∈ Y → (c, d) ∈ Y → (e, f) ∈ Y →\n    a ≤ c → c ≤ b → a ≤ e → e ≤ b → b ≤ d → b ≤ f →\n      (max c e, max d f) ∈ Y ∧\n        (b < min d f → (b + 1, min d f) ∈ Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three points in Condition $(\\star)$ may coincide. Empty subsets and empty rows are allowed.",
+      "id": "allowed-subsets",
+      "lean_fragment": "  ∀ (a b c d e f : ℕ), (a, b) ∈ Y → (c, d) ∈ Y → (e, f) ∈ Y →\n    a ≤ c → c ≤ b → a ≤ e → e ≤ b → b ≤ d → b ≤ f →\n      (max c e, max d f) ∈ Y ∧\n        (b < min d f → (b + 1, min d f) ∈ Y)\n\ndef MazorchukXuTarget.firstColumnCard (Y : Finset (ℕ × ℕ)) : ℕ :=\n  (Y.filter (fun p => p.1 = 0)).card\n\nnoncomputable def MazorchukXuTarget.family (n k : ℕ) : Finset (Finset (ℕ × ℕ)) := by\n  classical\n  exact (MazorchukXuTarget.triangle n).powerset.filter (fun Y => MazorchukXuTarget.Star Y ∧ MazorchukXuTarget.firstColumnCard Y = k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le k\\le n+1$, let $r(n,k)$ count the subsets satisfying Condition $(\\star)$ that contain exactly $k$ points with first coordinate zero.",
+      "id": "exact-first-column-count",
+      "lean_fragment": "def MazorchukXuTarget.firstColumnCard (Y : Finset (ℕ × ℕ)) : ℕ :=\n  (Y.filter (fun p => p.1 = 0)).card\n\nnoncomputable def MazorchukXuTarget.family (n k : ℕ) : Finset (Finset (ℕ × ℕ)) := by\n  classical\n  exact (MazorchukXuTarget.triangle n).powerset.filter (fun Y => MazorchukXuTarget.Star Y ∧ MazorchukXuTarget.firstColumnCard Y = k)\n\nnoncomputable def MazorchukXuTarget.count (n k : ℕ) : ℕ := (MazorchukXuTarget.family n k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every nonnegative integer $i$ there is a polynomial $P_i\\in\\mathbb Q[X]$",
+      "id": "one-polynomial-per-deficit",
+      "lean_fragment": "  ∀ i : ℕ, ∃ p : Polynomial ℚ,\n    p.natDegree = 2 * i ∧ p.leadingCoeff = (i.factorial : ℚ)⁻¹ ∧\n      ∀ n : ℕ, i ≤ n + 1 → p.eval (n : ℚ) = (MazorchukXuTarget.count n (n + 1 - i) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "degree exactly $2i$",
+      "id": "exact-degree",
+      "lean_fragment": "p.natDegree = 2 * i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "leading coefficient $1/i!$",
+      "id": "leading-coefficient",
+      "lean_fragment": "p.leadingCoeff = (i.factorial : ℚ)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_i(n)=r(n,n+1-i)\n$$\nfor every nonnegative integer $n$ with $i\\le n+1$?",
+      "id": "evaluation-at-all-valid-ranks",
+      "lean_fragment": "∀ n : ℕ, i ≤ n + 1 → p.eval (n : ℚ) = (MazorchukXuTarget.count n (n + 1 - i) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The deficit $i$ is the number of missing points in the first column. The identity includes the boundary $i=n+1$, where that column is empty.",
+      "id": "empty-first-column",
+      "lean_fragment": "i ≤ n + 1 → p.eval (n : ℚ) = (MazorchukXuTarget.count n (n + 1 - i) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1da0288969246ef339003d88f31ed986c54cd1e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the complete conjecture on literal finite triangular subsets. It includes both closure consequences and evaluation of a single polynomial for each deficit at every defined rank.",
+      "credit": "Volodymyr Mazorchuk and Shuoyang Xu pose the conjecture in §5.7 of arXiv:2610.07999v2 and prove the cases of deficits zero through three in Propositions 11–14. TrureTuring’s pinned theorem supplies a proof of the complete statement.",
+      "motivation": "Fixing the number of unselected points in the first column isolates the counts near the top of the column-size distribution. The conjecture predicts their polynomial growth with an exact degree and leading coefficient.",
+      "statement": "For a nonnegative integer $n$, put $T(n)=\\{(a,b)\\in\\mathbb Z^2:0\\le a\\le b\\le n\\}$. A subset $Y\\subseteq T(n)$ satisfies Condition $(\\star)$ if, whenever $(a,b),(c,d),(e,f)\\in Y$ with $a\\le c\\le b$, $a\\le e\\le b$, $b\\le d$, and $b\\le f$, it contains $(\\max(c,e),\\max(d,f))$ and, if $b<\\min(d,f)$, also contains $(b+1,\\min(d,f))$.\n\nFor $0\\le k\\le n+1$, let $r(n,k)$ count the subsets satisfying Condition $(\\star)$ that contain exactly $k$ points with first coordinate zero. Is it true that for every nonnegative integer $i$ there is a polynomial $P_i\\in\\mathbb Q[X]$ of degree exactly $2i$ and leading coefficient $1/i!$ such that\n$$\nP_i(n)=r(n,n+1-i)\n$$\nfor every nonnegative integer $n$ with $i\\le n+1$?",
+      "title": "Mazorchuk–Xu conjecture on counting by first-column deficit"
+    },
+    "zh": {
+      "contribution": "Lean 目标直接刻画有限三角形的子集和条件（⋆）的两项包含结论。每个缺额对应同一个多项式，等式在该缺额的每个有效秩上成立。",
+      "credit": "Volodymyr Mazorchuk 与 Shuoyang Xu 在 arXiv:2610.07999v2 第 5.7 节提出猜想，并在命题 11 至 14 证明缺额零至三。TrureTuring 的固定上游定理给出完整命题的证明。",
+      "motivation": "固定首列未被选中的点数，可以逐条研究首列选中点数接近上界时的计数序列。猜想给出每条序列的多项式次数和首项系数。",
+      "statement": "对非负整数 $n$，令 $T(n)=\\{(a,b)\\in\\mathbb Z^2:0\\le a\\le b\\le n\\}$。若子集 $Y\\subseteq T(n)$ 中的任意三点 $(a,b),(c,d),(e,f)$ 满足 $a\\le c\\le b$、$a\\le e\\le b$、$b\\le d$ 和 $b\\le f$ 时，$Y$ 含有 $(\\max(c,e),\\max(d,f))$，且当 $b<\\min(d,f)$ 时也含有 $(b+1,\\min(d,f))$，就称 $Y$ 满足条件 $(\\star)$。\n\n对 $0\\le k\\le n+1$，记 $r(n,k)$ 为满足条件 $(\\star)$ 且恰有 $k$ 个点的第一坐标为零的子集数。对每个非负整数 $i$，是否存在多项式 $P_i\\in\\mathbb Q[X]$，其次数恰为 $2i$、首项系数为 $1/i!$，并且对每个满足 $i\\le n+1$ 的非负整数 $n$ 都有\n$$\nP_i(n)=r(n,n+1-i)\\,?\n$$",
+      "title": "Mazorchuk–Xu 的首列固定缺额计数多项式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081646-6FEB-mazorchuk-xu-first-column-deficit-polynomial",
+  "review_scope": {
+    "boundary_cases": "The target includes repeated triples, empty subsets and rows, the full first column at i = 0, the empty first column at i = n + 1, and n = 0. The strict comparison has the same endpoint as the paper’s closure rule.",
+    "correspondence": {
+      "conclusion": "For each natural i there exists one rational polynomial of exact degree 2i and leading coefficient 1/(i!) whose evaluation at every valid rank equals the exact count.",
+      "correspondence": "The integer points in the paper are nonnegative by definition, and natural subtraction is exact on the guarded domain. Rational interpolation from integer values at 2i + 1 distinct valid integer ranks justifies the coefficient field.",
+      "definitions": "Lean takes the product of two finite natural ranges, filters the triangle, and counts the subsets satisfying Star whose first-coordinate-zero part has the prescribed cardinality.",
+      "hypotheses": "All three input points belong to the subset and may repeat. The four weak comparisons are as stated in §3, and the second forced point additionally requires the strict comparison against both upper endpoints.",
+      "reviewer": "site-review-94YhtSswHLvcblkwTF_a4PerfIvwfLOHlX2HqWSf0W0",
+      "scope": "The positive proposition covers all deficits and every rank in the domain of the paper’s count. The paper supplies four specializations and the cited TrureTuring theorem supplies the general proof.",
+      "source_statement": "The conjecture in §5.7 on p. 21 concerns each fixed first-column deficit as described in the introduction on p. 3. The triangular condition and exact count are specified in §3 and §5.1."
+    },
+    "dependencies": "The target imports Mathlib for finite sets, naturals, rationals and univariate polynomials. Its definitions state the source proposition directly. The separate Solution.lean uses the pinned TrureTuring theorem.",
+    "domains": "The rank, deficit and counted column size are natural numbers. A triangle point has both coordinates between zero and n and satisfies the triangular order. Polynomial evaluation and the count comparison take place in ℚ.",
+    "nonvacuity": "Every deficit has infinitely many valid ranks. In every triangle, the full top k rows give a closed subset with k first-column points for each allowed k, with the empty subset at k = 0.",
+    "preparer": "site-publication-d1da0288969246ef339003d88f31ed986c54cd1e",
+    "reviewer": "site-review-94YhtSswHLvcblkwTF_a4PerfIvwfLOHlX2HqWSf0W0",
+    "source_sha256": "0e3f612f80740f9d7a116680b1809e853a85c1bb814f92d35dcd35fde0df47fd",
+    "target_digest": "7aa4e91311c11cf7bf417912d537c4c4e352113db43011a2cfa13425c4ce4de4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Volodymyr Mazorchuk",
+      "Shuoyang Xu"
+    ],
+    "locator": "§5.7, “Conjecture”, printed and PDF p. 21. See the introduction, p. 3, for the fixed-deficit quantifier, §3, p. 4, for Condition (⋆), and §5.1, p. 13, for r(n,k) and its domain.",
+    "path": "README.md",
+    "prior_credit": "Mazorchuk and Xu prove the first four deficit formulas in Propositions 11–14. The cited TrureTuring theorem proves the complete conjecture over rational polynomials, including every rank with an empty first column in the specified range.",
+    "revision": "d1da0288969246ef339003d88f31ed986c54cd1e",
+    "sha256": "0e3f612f80740f9d7a116680b1809e853a85c1bb814f92d35dcd35fde0df47fd"
+  },
+  "source_digest": "0e3f612f80740f9d7a116680b1809e853a85c1bb814f92d35dcd35fde0df47fd",
+  "sources": {
+    "README.md": {
+      "sha256": "0e3f612f80740f9d7a116680b1809e853a85c1bb814f92d35dcd35fde0df47fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef MazorchukXuTarget.triangle (n : ℕ) : Finset (ℕ × ℕ) :=\n  ((Finset.range (n + 1)).product (Finset.range (n + 1))).filter\n    (fun p => p.1 ≤ p.2)\n\ndef MazorchukXuTarget.Star (Y : Finset (ℕ × ℕ)) : Prop :=\n  ∀ (a b c d e f : ℕ), (a, b) ∈ Y → (c, d) ∈ Y → (e, f) ∈ Y →\n    a ≤ c → c ≤ b → a ≤ e → e ≤ b → b ≤ d → b ≤ f →\n      (max c e, max d f) ∈ Y ∧\n        (b < min d f → (b + 1, min d f) ∈ Y)\n\ndef MazorchukXuTarget.firstColumnCard (Y : Finset (ℕ × ℕ)) : ℕ :=\n  (Y.filter (fun p => p.1 = 0)).card\n\nnoncomputable def MazorchukXuTarget.family (n k : ℕ) : Finset (Finset (ℕ × ℕ)) := by\n  classical\n  exact (MazorchukXuTarget.triangle n).powerset.filter (fun Y => MazorchukXuTarget.Star Y ∧ MazorchukXuTarget.firstColumnCard Y = k)\n\nnoncomputable def MazorchukXuTarget.count (n k : ℕ) : ℕ := (MazorchukXuTarget.family n k).card\n\n/-- The counting conjecture of Mazorchuk and Xu, §5.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ i : ℕ, ∃ p : Polynomial ℚ,\n    p.natDegree = 2 * i ∧ p.leadingCoeff = (i.factorial : ℚ)⁻¹ ∧\n      ∀ n : ℕ, i ≤ n + 1 → p.eval (n : ℚ) = (MazorchukXuTarget.count n (n + 1 - i) : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "7aa4e91311c11cf7bf417912d537c4c4e352113db43011a2cfa13425c4ce4de4"
+  },
+  "target_id": "proposition"
+}
