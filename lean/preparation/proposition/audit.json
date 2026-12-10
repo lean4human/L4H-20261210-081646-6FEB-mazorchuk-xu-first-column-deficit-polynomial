@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The origin and the boundary a = b or b = n are included. At n = 0 the triangle has one point.",
+      "clause": "triangle",
+      "conclusion": "Every point in the Lean finset represents exactly one point of the paper’s triangular array.",
+      "definitions": "The two ranges give a and b between zero and n inclusive. The filter imposes a ≤ b.",
+      "dependencies": "The definition uses Mathlib range, product and filter for literal finite sets of coordinate pairs.",
+      "hypotheses": "The source integer coordinates are already nonnegative, so the natural encoding retains the entire domain.",
+      "nonvacuity": "For every natural rank the origin belongs to the triangle, including the smallest rank.",
+      "quantifiers": "Each nonnegative rank n determines one finite triangle and both coordinates range over naturals.",
+      "scope_and_credit": "Mazorchuk and Xu define T(n) in §3 on p. 4. The count here uses their combinatorial model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed in the weak premises. When b = min(d,f) the second consequence has a false antecedent.",
+      "clause": "closure",
+      "conclusion": "The componentwise maximum must belong to Y. Under b < min(d,f), the successor-minimum pair must belong to Y as well.",
+      "definitions": "The correspondence from the paper’s (i,j), (k,l), (k′,l′) to (a,b), (c,d), (e,f) is coordinatewise.",
+      "dependencies": "Pair membership and natural min and max implement the two outputs directly on the same finite set.",
+      "hypotheses": "The four weak comparisons a ≤ c ≤ b and a ≤ e ≤ b, together with b ≤ d and b ≤ f, guard both consequences.",
+      "nonvacuity": "The full triangle satisfies both inclusions. Under the strict guard, b + 1 is at most min(d,f).",
+      "quantifiers": "For each Y all six coordinates are universally quantified, with each of the three ordered pairs required to belong to Y.",
+      "scope_and_credit": "This is Condition (⋆) in Mazorchuk and Xu §3, p. 4. Their §3.1 example also illustrates repeated points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty subset and the singleton origin both satisfy Star, as in §3.1.",
+      "clause": "allowed-subsets",
+      "conclusion": "Closed subsets with empty rows remain eligible. The empty subset meets Star and is counted at column size zero.",
+      "definitions": "A powerset supplies every subset of the triangle and Star tests its closure without an occupancy requirement.",
+      "dependencies": "The powerset represents every subset including the empty one, and repeated-point instances use ordinary finset membership.",
+      "hypotheses": "Neither pairwise distinctness nor a requirement to occupy any row enters the membership filter.",
+      "nonvacuity": "The paper’s excluded two-point subset at rank one shows that repeated choices can trigger genuine closure obligations.",
+      "quantifiers": "The membership tests for the three ordered pairs range independently, allowing the same pair to occur more than once.",
+      "scope_and_credit": "Section 3.1 explicitly has v = w and lists the empty set. Section 5.8 separately studies the nonempty-row subfamily.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition includes both the empty and full first column. Rank zero has one eligible subset at each of k = 0 and k = 1.",
+      "clause": "exact-first-column-count",
+      "conclusion": "The family cardinal is the number of subsets at the exact column size specified by §5.1.",
+      "definitions": "The count filters by first coordinate zero, takes that cardinality, and then takes the cardinality of eligible subsets.",
+      "dependencies": "Finset.powerset enumerates each finite subset once. The two applications of Finset.card count points and subsets respectively.",
+      "hypotheses": "A counted subset lies in the powerset of T(n), satisfies Star and has first-column cardinality equal to k.",
+      "nonvacuity": "For any legal k, the full top k rows are closed and provide exactly k first-column points, including k = 0.",
+      "quantifiers": "At each nonnegative rank n, the paper defines r(n,k) for every integer column size from zero to n + 1.",
+      "scope_and_credit": "Mazorchuk and Xu define R(n,k) and r(n,k) in §5.1, p. 13. Proposition 10 covers the empty-column specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal deficit includes zero and arbitrarily large deficits. For each deficit, the valid ranks start at max(0,i−1).",
+      "clause": "one-polynomial-per-deficit",
+      "conclusion": "The same polynomial simultaneously has the prescribed degree and leading coefficient and represents the count at every valid rank.",
+      "definitions": "Polynomial ℚ is the ring of rational-coefficient polynomials in one indeterminate, with rank as the evaluation input.",
+      "dependencies": "Integer evaluations at 2i + 1 distinct valid ranks yield rational coefficients by interpolation, so the rational witness preserves the source’s polynomial assertion.",
+      "hypotheses": "Every natural deficit is admitted. The lower bound on rank belongs inside the universal evaluation condition for the chosen polynomial.",
+      "nonvacuity": "There are infinitely many admissible ranks for every i, including the consecutive integers required for interpolation.",
+      "quantifiers": "The outer universal variable is the natural deficit i. A single existential polynomial is chosen before rank n is universally quantified.",
+      "scope_and_credit": "The introduction on p. 3 specifies any fixed number of missing points. Section 5.7 states the polynomial conjecture for that statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For deficit zero the witness has natural degree zero and leading coefficient one, so the constant case is included.",
+      "clause": "exact-degree",
+      "conclusion": "The equality makes the degree exactly twice the deficit and holds for the single witness used at all valid ranks.",
+      "definitions": "Polynomial.natDegree gives the natural degree of a nonzero rational polynomial.",
+      "dependencies": "The natural-degree API agrees with the ordinary polynomial degree once the leading coefficient establishes nonzeroness.",
+      "hypotheses": "The same witness also has an invertible factorial as leading coefficient, which forces it to be nonzero.",
+      "nonvacuity": "The leading coefficient is nonzero even for deficit zero because zero factorial equals one.",
+      "quantifiers": "The degree condition applies to the polynomial selected for each natural deficit.",
+      "scope_and_credit": "Section 5.7, p. 21, gives degree 2i. Propositions 11–14 supply the first four specializations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At deficit zero this coefficient is one, since zero factorial is one.",
+      "clause": "leading-coefficient",
+      "conclusion": "Polynomial.leadingCoeff is exactly the rational number one divided by i factorial, on the same witness as the degree and evaluations.",
+      "definitions": "The factorial is computed in the naturals, cast to the rationals, and inverted there.",
+      "dependencies": "The expression uses natural factorial, its rational coercion and rational inversion for the source reciprocal.",
+      "hypotheses": "Every natural factorial is positive. Its rational cast is nonzero and has the reciprocal used in the statement.",
+      "nonvacuity": "The specified leading coefficient is nonzero throughout the deficit domain, so it excludes the zero polynomial.",
+      "quantifiers": "The leading-coefficient condition is imposed on the witness for every natural deficit.",
+      "scope_and_credit": "The leading coefficient is specified in Mazorchuk and Xu §5.7, p. 21, together with the exact degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak endpoint includes i = n + 1 and k = 0. The case i = 0 includes k = n + 1.",
+      "clause": "evaluation-at-all-valid-ranks",
+      "conclusion": "Evaluation at the rational image of n equals the rational image of the finite count r(n,n+1−i).",
+      "definitions": "The guard makes natural subtraction agree with integer subtraction and gives k = n + 1 − i in the domain of r(n,k).",
+      "dependencies": "The two rational casts preserve the rank and count as integers, and finite counting uses the triangle and Star defined above.",
+      "hypotheses": "There is one guard on n, namely i ≤ n + 1. It expresses the defined first-column size independently of the chosen polynomial.",
+      "nonvacuity": "For every natural deficit, n = i satisfies the guard, and all larger ranks satisfy it too.",
+      "quantifiers": "Every nonnegative rank satisfying i ≤ n + 1 is tested for the polynomial already chosen for i.",
+      "scope_and_credit": "Section 5.7 gives r(n,n+1−i) and §5.1 specifies its full rank and column domain. The natural-rank convention is from §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 and i = 1 the value is r(0,0) = 1, as confirmed by the table in §5.1.",
+      "clause": "empty-first-column",
+      "conclusion": "At the endpoint the very same polynomial must return the number of closed subsets with an empty first column.",
+      "definitions": "The column has n + 1 available points, whose complement within that column has size i when k = n + 1 − i.",
+      "dependencies": "The family filter accepts a zero cardinality on the first-coordinate-zero part and permits the empty subset.",
+      "hypotheses": "The equality case of i ≤ n + 1 is admissible and makes the requested first-column cardinality zero.",
+      "nonvacuity": "The empty subset is a closed witness at k = 0 for every rank, including n = 0.",
+      "quantifiers": "For each positive deficit i, the rank n = i − 1 is included in the universal evaluation domain.",
+      "scope_and_credit": "Section 5.2, Proposition 10, already identifies r(n,0) with r(n−1). It supplies a boundary value in the general conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66f51c89d4240283e21c026e2eb478b28374924a798880c673ec1331802c6e21",
+  "repository": "lean4human/L4H-20261210-081646-6FEB-mazorchuk-xu-first-column-deficit-polynomial",
+  "reviewer_operation": "site-review-94YhtSswHLvcblkwTF_a4PerfIvwfLOHlX2HqWSf0W0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean account for the §3 triangle and both Condition (⋆) inclusions, including repeated choices, and the §5.1 exact first-column count. The introduction and §5.7 give the fixed-deficit quantifier, a single polynomial of exact degree and leading coefficient, and the rank evaluations on the defined domain. The statements retain rank zero, deficit zero, the full and empty first-column endpoints, and the source credit and specializations.",
+  "source_digest": "0e3f612f80740f9d7a116680b1809e853a85c1bb814f92d35dcd35fde0df47fd",
+  "target_id": "proposition"
+}
